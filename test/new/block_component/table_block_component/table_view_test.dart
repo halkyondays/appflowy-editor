@@ -83,5 +83,23 @@ void main() async {
       expect(tableNode.getRowHeight(0), row0beforeHeight);
       await editor.dispose();
     });
+
+    testWidgets('a read-only table fits its rows to their cells', (
+      tester,
+    ) async {
+      final tableNode = TableNode.fromList([
+        ['one\ntwo\nthree', ''],
+        ['', ''],
+      ]);
+      final editor = tester.editor..addNode(tableNode.node);
+
+      await editor.startTesting(editable: false);
+      await tester.pumpAndSettle();
+
+      final cell00 = getCellNode(tableNode.node, 0, 0)!;
+      expect(tableNode.getRowHeight(0), cell00.children.first.rect.height + 8);
+      expect(tableNode.getRowHeight(0), greaterThan(tableNode.getRowHeight(1)));
+      await editor.dispose();
+    });
   });
 }

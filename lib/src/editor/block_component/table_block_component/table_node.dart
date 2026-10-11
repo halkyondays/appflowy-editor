@@ -209,6 +209,14 @@ class TableNode {
             _cells[i][row],
             {TableCellBlockKeys.height: maxHeight},
           );
+          // A read-only editor applies no transaction, so its rows would
+          // keep their height whatever their cells hold: they take it in
+          // place, as the table's height below does.
+          if (editorState != null && editorState.editable != true) {
+            _cells[i][row].updateAttributes(
+              {TableCellBlockKeys.height: maxHeight},
+            );
+          }
         } else {
           _cells[i][row].updateAttributes(
             {TableCellBlockKeys.height: maxHeight},
