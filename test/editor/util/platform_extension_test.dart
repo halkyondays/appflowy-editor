@@ -1,11 +1,21 @@
 import 'dart:io';
 
+import 'package:appflowy_editor/src/editor/util/browser_platform.dart';
 import 'package:appflowy_editor/src/editor/util/platform_extension.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('platform extension', () {
+    test('no browser platform off the web', () {
+      if (!kIsWeb) {
+        expect(browserPlatform, isEmpty);
+        expect(PlatformExtension.isWebOnLinux, false);
+        expect(PlatformExtension.isWebOnMacOS, false);
+        expect(PlatformExtension.isWebOnWindows, false);
+      }
+    });
+
     test('test safe platform judgement', () {
       if (!kIsWeb && Platform.isLinux) {
         expect(PlatformExtension.isLinux, true);
